@@ -1,0 +1,152 @@
+.testimonials {
+  background-color: #ffffff;
+  position: relative;
+  margin: 0 -16px;
+  padding-top: 114px;
+  margin-bottom: 111px;
+  &__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: 460px;
+    background-color: #57dfa6;
+    img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  &__container {
+    z-index: 1;
+    position: relative;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__subtitle {
+    text-align: center;
+    font-size: 18px;
+    color: #0F4C82;
+    font-weight: 600;
+    margin-bottom: 16px;
+    line-height: 28px;
+    letter-spacing: 4px;
+  }
+
+  &__title {
+    text-align: center;
+    color: white;
+    font-size: 40px;
+    margin-bottom: 3rem;
+  }
+
+  &__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+  }
+}
+
+.testimonial-card {
+  background: white;
+  border: 1px solid #E6E8EC;
+  border-radius: 1rem;
+  width: 421px;
+  min-height: 284px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+  &__container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  &__header {
+    display: flex;
+    margin-bottom: 28px;
+  }
+
+  &__image {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+  &__info {
+    padding: 24px 24px 0px 20px;
+    flex: 1;
+  }
+
+  &__name {
+    color: #1a365d;
+    font-size: 24px;
+    line-height: 28.44px;
+    margin-bottom: 3px;
+  }
+
+  &__position {
+    color: #74787C;
+    font-size: 14px;
+    line-height: 16.59px;
+  }
+
+  &__rating {
+    margin-top: 14px;
+    display: flex;
+    gap: 2px;
+    @media (max-width: 768px) {
+      justify-content: center;
+    }
+  }
+  &__quote {
+    color: #4a5568;
+    line-height: 1.6;
+    font-style: italic;
+    font-size: 16px;
+    padding-right: 40px;
+    padding-left: 40px;
+  }
+
+  &__quote-icon {
+    padding: 0px 12px 12px 12px;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonials {
+    padding: 3rem 1.5rem;
+
+    &__title {
+      font-size: 1.75rem;
+    }
+
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+
+  .testimonial-card {
+
+    &__header {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    &__quote {
+      text-align: center;
+    }
+  }
+}

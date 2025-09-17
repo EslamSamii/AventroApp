@@ -1,0 +1,66 @@
+.clients {
+  padding: 100px 0px;
+  background-color: #ffffff;
+  overflow: hidden;
+  margin: 0 -16px;
+
+  &__logo-grid {
+    display: flex;
+    align-items: center;
+    gap: 84px;
+    animation: scroll 30s linear infinite;
+    -webkit-animation: scroll 30s linear infinite;
+    width: max-content;
+  }
+
+  &__logo {
+    max-height: 100px;
+    object-fit: contain;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover .clients__logo-grid {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+    -webkit-transform: translateX(0);
+    -moz-transform: translateX(0);
+    -ms-transform: translateX(0);
+    -o-transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 42px));
+    -webkit-transform: translateX(calc(-50% - 42px));
+    -moz-transform: translateX(calc(-50% - 42px));
+    -ms-transform: translateX(calc(-50% - 42px));
+    -o-transform: translateX(calc(-50% - 42px));
+  }
+}
+
+@media (max-width: 768px) {
+  .clients {
+    padding: 100px 16px;
+    overflow-x: auto;
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+
+    &__logo-grid {
+      justify-content: center;
+      gap: 42px;
+      animation: none;
+      -webkit-animation: none;
+    }
+
+    &__logo {
+      max-height: 50px;
+    }
+  }
+
+  .clients::-webkit-scrollbar {
+    display: none;  /* Safari and Chrome */
+  }
+}

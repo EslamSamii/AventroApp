@@ -1,0 +1,29 @@
+<section class="technologies-logos">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">
+        Technologies We <span class="gradient-text">Work With</span>
+      </h2>
+      <p class="section-subtitle">
+        Our developers are experts in their field, mastering the tools and technologies needed to 
+        create a seamless website for you. Sit back and relax while we handle the technical 
+        details no headaches, just a website that works perfectly.      
+      </p>
+    </div>
+    
+    <div class="logos-container">
+      <div class="logos-track">
+        <!-- First set of logos -->
+        <div class="logo-item" *ngFor="let logo of logos">
+          <img [src]="logo" [alt]="'Technology Logo'" loading="lazy">
+        </div>
+        <!-- Duplicate set for seamless loop -->
+        <div class="logo-item" *ngFor="let logo of logos">
+          <img [src]="logo" [alt]="'Technology Logo'" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-hosting-services></app-hosting-services>
+</section>

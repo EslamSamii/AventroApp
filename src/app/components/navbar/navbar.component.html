@@ -1,0 +1,92 @@
+<!-- Scroll Progress Indicator -->
+<div class="scroll-indicator">
+  <div class="scroll-indicator__progress" [style.width.%]="scrollProgress"></div>
+</div>
+
+<!-- Main Navbar -->
+<nav class="navbar" [class.navbar--hidden]="isNavbarHidden" [class.navbar--scrolled]="isScrolled">
+  <div class="navbar__container">
+    <!-- Logo -->
+    <a href="#" class="navbar__logo">
+      <img src="assets/images/white-logo.png" alt="Aventro Logo">
+    </a>
+
+    <!-- Desktop Navigation Menu -->
+    <div class="navbar__menu navbar__menu--desktop">
+      <a href="#home-header" class="navbar__link">Home</a>
+      <a href="#about-us" class="navbar__link">About Us</a>
+      <a href="#how-it-works" class="navbar__link">How It Works</a>
+      <a href="#why-choose-aventro" class="navbar__link">Why Choose Us</a>
+      <a href="#our-projects" class="navbar__link">Our Projects</a>
+      <a href="#faqs" class="navbar__link">FAQs</a>
+    </div>
+
+    <!-- Mobile Toggle -->
+    <button class="navbar__toggle" [class.active]="isMenuOpen" (click)="toggleMenu()">
+      <div class="toggle__container">
+        <span class="toggle__line"></span>
+        <span class="toggle__line"></span>
+        <span class="toggle__line"></span>
+      </div>
+      <div class="toggle__glow"></div>
+    </button>
+  </div>
+
+  <!-- Mobile Navigation Menu -->
+  <div class="navbar__menu navbar__menu--mobile" [class.active]="isMenuOpen">
+    <div class="menu__background">
+      <div class="menu__particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+      </div>
+      <div class="menu__glow"></div>
+    </div>
+    
+    <div class="menu__content">
+      <div class="menu__header">
+        <div class="menu__logo">
+          <img src="assets/images/white-logo.png" alt="Aventro Logo">
+        </div>
+        <div class="menu__close" (click)="closeMenu()">
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+      
+      <div class="menu__links">
+        <a href="#home-header" class="menu__link" (click)="closeMenu()">
+          <span class="link__text">Home</span>
+          <div class="link__hover"></div>
+        </a>
+        <a href="#about-us" class="menu__link" (click)="closeMenu()">
+          <span class="link__text">About Us</span>
+          <div class="link__hover"></div>
+        </a>
+        <a href="#how-it-works" class="menu__link" (click)="closeMenu()">
+          <span class="link__text">How It Works</span>
+          <div class="link__hover"></div>
+        </a>
+        <a href="#why-choose-aventro" class="menu__link" (click)="closeMenu()">
+          <span class="link__text">Why Choose Us</span>
+          <div class="link__hover"></div>
+        </a>
+        <a href="#our-projects" class="menu__link" (click)="closeMenu()">
+          <span class="link__text">Our Projects</span>
+          <div class="link__hover"></div>
+        </a>
+        <a href="#faqs" class="menu__link" (click)="closeMenu()">
+          <span class="link__text">FAQs</span>
+          <div class="link__hover"></div>
+        </a>
+        <a href="#contact-form" class="menu__link menu__link--cta" (click)="closeMenu()">
+          <span class="link__text">Contact Us</span>
+          <div class="link__hover"></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav> 

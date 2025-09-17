@@ -1,0 +1,76 @@
+<section class="faqs-section">
+  <!-- Hero Background -->
+  <div class="faqs-hero">
+    <div class="hero-pattern">
+      <div class="pattern-dot" *ngFor="let i of [1,2,3,4,5,6,7,8,9,10,11,12]"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Header Section -->
+    <div class="faqs-header">
+      <div class="header-badge">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>FAQ</span>
+      </div>
+      
+      <h2 class="header-title">
+        Frequently Asked
+        <span class="gradient-text">Questions</span>
+      </h2>
+      
+      <p class="header-subtitle">
+        Everything you need to know about working with Aventro. Find answers to common questions about our services, process, and team.
+      </p>
+    </div>
+
+    <!-- FAQ Categories -->
+    <div class="faq-categories">
+      <div class="category-tabs">
+        <button 
+          *ngFor="let category of categories" 
+          class="category-tab"
+          [class.active]="selectedCategory === category.id"
+          (click)="selectCategory(category.id)"
+        >
+          <span class="tab-text">{{ category.name }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- FAQ Items -->
+    <div class="faqs-container">
+      <div 
+        class="faq-item" 
+        *ngFor="let faq of filteredFaqs; let i = index"
+        [attr.data-index]="i"
+        [@faqAnimation]="faq.isExpanded ? 'expanded' : 'collapsed'"
+      >
+        <div class="faq-question" (click)="toggleFAQ(faq)">
+          <div class="question-content">
+            <div class="question-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="question-text">{{ faq.question }}</h3>
+          </div>
+          
+          <div class="expand-icon" [@rotateIcon]="faq.isExpanded ? 'expanded' : 'collapsed'">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        
+        <div class="faq-answer" [@expandCollapse]="faq.isExpanded ? 'expanded' : 'collapsed'">
+          <div class="answer-content">
+            <p class="answer-text">{{ faq.answer }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> 

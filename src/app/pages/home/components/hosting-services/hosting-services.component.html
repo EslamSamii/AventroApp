@@ -1,0 +1,56 @@
+<section class="hosting-services">
+  <div class="container">
+    <div class="section-header">
+      <h2>Web Hosting Services</h2>
+      <p>Choose the perfect hosting solution for your business needs with our premium UK and Middle East hosting options</p>
+    </div>
+    
+    <div class="hosting-card-container">
+      <div class="hosting-card">
+        <!-- Toggle Section -->
+        <div class="toggle-section">
+          <div class="toggle-container">
+            <span class="toggle-label" [class.active]="isUKSelected">UK Hosting</span>
+            <div class="toggle-switch" (click)="toggleHosting()">
+              <div class="toggle-slider" [class.uk-selected]="isUKSelected"></div>
+            </div>
+            <span class="toggle-label" [class.active]="!isUKSelected">Middle East</span>
+          </div>
+        </div>
+        
+        <!-- Card Header -->
+        <div class="card-header">
+          <h3>{{ currentHosting.title }}</h3>
+          <div class="price">
+            <span class="amount">{{ currentHosting.price }}</span>
+            <span class="currency">{{ currentHosting.currency }}</span>
+            <span class="period">/month</span>
+          </div>
+          <p class="description">{{ currentHosting.description }}</p>
+        </div>
+        
+        <!-- Card Body -->
+        <div class="card-body">
+          <ul class="features">
+            <li *ngFor="let feature of currentHosting.features">
+              <svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              {{ feature }}
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Card Footer -->
+        <div class="card-footer">
+          <button class="btn-primary">
+            <span>Get Started Now</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

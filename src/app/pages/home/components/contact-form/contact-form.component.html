@@ -1,0 +1,143 @@
+<div class="contact-form-section">
+  <!-- Background Elements -->
+  <div class="contact-form-section__bg-elements">
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+    <div class="bg-shape"></div>
+    <div class="bg-shape"></div>
+        </div>
+
+  <div class="contact-form-section__container">
+    <!-- Header -->
+    <div class="contact-form-section__header">
+      <div class="contact-form-section__badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+        </svg>
+        Contact Us
+      </div>
+      <h2 class="contact-form-section__title">
+        Let's Make Your Business <span class="highlight">Grow</span>
+      </h2>
+      <p class="contact-form-section__subtitle">
+        Discuss your tech talent needs and let's build something amazing together
+      </p>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-form-section__form-container">
+      <div class="form-card">
+        <div class="card-glow"></div>
+        <div class="card-content">
+          <form class="contact-form" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <div class="form-group">
+                <div class="input-wrapper">
+                  <input 
+                    type="text" 
+                    placeholder="Full Name *" 
+                    [formControl]="getFormControl('full_name')" 
+                    required
+                    class="form-input required-field"
+                  >
+                  <div class="input-border"></div>
+                </div>
+            @if (getFormControl('full_name').touched && getFormControl('full_name').errors?.['required']) {
+              <span class="error-message">
+                Full name is required
+              </span>
+            }
+          </div>
+          <div class="form-group">
+                <div class="input-wrapper">
+                  <input 
+                    type="email" 
+                    placeholder="Email *" 
+                    [formControl]="getFormControl('email')" 
+                    required
+                    class="form-input required-field"
+                  >
+                  <div class="input-border"></div>
+                </div>
+            @if (getFormControl('email').touched && getFormControl('email').errors?.['required']) {
+              <span class="error-message">
+                Email is required
+              </span>
+            } @else if (getFormControl('email').touched && getFormControl('email').errors?.['email']) {
+              <span class="error-message">
+                Please enter a valid email
+              </span>
+            }
+          </div>
+        </div>
+            
+        <div class="form-row">
+          <div class="form-group">
+                <div class="input-wrapper">
+                  <input 
+                    type="number" 
+                    placeholder="Phone Number *" 
+                    [formControl]="getFormControl('phone_number')" 
+                    required 
+                    class="form-input required-field no-spinner"
+                  >
+                  <div class="input-border"></div>
+                </div>
+            @if (getFormControl('phone_number').touched && getFormControl('phone_number').errors?.['required']) {
+              <span class="error-message">
+                Phone number is required
+              </span>
+            }
+          </div>
+          <div class="form-group">
+                <div class="input-wrapper">
+                  <input 
+                    type="text" 
+                    placeholder="Company Name" 
+                    [formControl]="getFormControl('company_name')" 
+                    class="form-input optional-field"
+                  >
+                  <div class="input-border"></div>
+                </div>
+          </div>
+        </div>
+            
+        <div class="form-group">
+              <div class="input-wrapper">
+                <input 
+                  type="text" 
+                  placeholder="Position" 
+                  [formControl]="getFormControl('position')" 
+                  class="form-input optional-field"
+                >
+                <div class="input-border"></div>
+              </div>
+        </div>
+
+        <div class="form-group">
+          <div class="input-wrapper">
+            <textarea 
+              placeholder="Notes" 
+              [formControl]="getFormControl('notes')" 
+              class="form-input optional-field"
+              rows="4"
+            ></textarea>
+            <div class="input-border"></div>
+          </div>
+        </div>
+            
+            <button type="submit" class="submit-button" [disabled]="isSaving">
+              <span class="button-text">
+                {{ isSaving ? 'Sending...' : 'Get Started' }}
+              </span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+        </button>
+      </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

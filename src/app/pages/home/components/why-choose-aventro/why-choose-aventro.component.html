@@ -1,0 +1,53 @@
+<div class="why-choose-aventro">
+  <div class="why-choose-aventro__container">
+    <!-- Header Section -->
+    <div class="why-choose-aventro__header">
+      <div class="header-badge">
+        <div class="badge-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="badge-text">Why Choose Us</span>
+      </div>
+      
+      <h2 class="header-title">
+        Why Choose <span class="title-highlight">Aventro</span>
+      </h2>
+      
+      <p class="header-subtitle">
+        We build websites that don’t just look amazing—they help your business grow. While most 
+        agencies charge thousands, we believe every business deserves a strong online presence 
+        without the hefty price tag. Our proven 3-step approach makes getting online simple, 
+        transparent, and results driven that’s the Aventro difference.
+      </p>
+    </div>
+    
+    <!-- Advantages Grid -->
+    <div class="why-choose-aventro__advantages">
+      <div 
+        class="advantage-card" 
+        *ngFor="let advantage of advantages; let i = index"
+        [attr.data-index]="i"
+      >
+        <div class="advantage-card__badge">
+          <span>{{ advantage.highlight }}</span>
+        </div>
+        
+        <div class="advantage-card__icon">
+          <div class="icon-wrapper" [innerHTML]="advantage.icon | safeDom"></div>
+        </div>
+        
+        <div class="advantage-card__content">
+          <h3>{{ advantage.title }}</h3>
+          <p>{{ advantage.description }}</p>
+        </div>
+        
+        <div class="advantage-card__decoration">
+          <div class="decoration-line"></div>
+          <div class="decoration-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

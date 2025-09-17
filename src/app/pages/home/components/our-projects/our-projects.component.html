@@ -1,0 +1,142 @@
+<section class="our-projects">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Our Expertise</span>
+        </div>
+        
+        <h1 class="hero-title">
+          Bringing Your Ideas To 
+          <span class="gradient-text">Life</span>
+        </h1>
+        
+        <p class="hero-subtitle">
+          From concept to launch, we turn your vision into a fully functional, high-performing website. 
+          Check our Successful projects and see for yourselves.<br>
+        </p>
+      </div>
+    </div>
+    
+    <!-- Background Elements -->
+    <div class="hero-background">
+      <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="filter-section">
+    <div class="container">
+      <div class="filter-tabs">
+        <button 
+          *ngFor="let category of categories" 
+          class="filter-tab"
+          [class.active]="selectedCategory === category"
+          (click)="selectCategory(category)"
+        >
+          <span class="tab-text">{{ category }}</span>
+          <div class="tab-indicator"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Projects Grid -->
+  <div class="projects-section">
+    <div class="container">
+      <div class="projects-grid">
+        <div 
+          class="project-card" 
+          *ngFor="let project of filteredProjectTypes; let i = index"
+          [attr.data-index]="i"
+          [ngClass]="{'has-link': project.link}"
+          (click)="openProject(project.link)"
+        >
+          <!-- Card Image -->
+          <div class="card-image">
+            <img [src]="project.image" [alt]="project.title">
+            <div class="image-overlay">
+              <div class="overlay-content">
+                <div class="overlay-features">
+                  <div class="feature-item" *ngFor="let feature of project.features">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>{{ feature }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Content -->
+          <div class="card-content">
+            <div class="card-header">
+              <div class="category-badge">
+                {{ project.category }}
+              </div>
+            </div>
+
+            <h3 class="card-title">{{ project.title }}</h3>
+            <p class="card-description">{{ project.description }}</p>
+
+            <div class="technologies">
+              <span 
+                *ngFor="let tech of project.technologies" 
+                class="tech-tag"
+              >
+                {{ tech }}
+              </span>
+            </div>
+
+            <div class="card-footer">
+              <div class="features-preview">
+                <span class="feature-preview" *ngFor="let feature of project.features.slice(0, 2)">
+                  {{ feature }}
+                </span>
+              </div>
+              
+              <div class="card-action" *ngIf="project.link">
+                <span>View Project</span>
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Decoration -->
+          <div class="card-decoration">
+            <div class="decoration-line"></div>
+            <div class="decoration-dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Section -->
+  <div class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Ready to Start Your Project?</h2>
+        <p>Let's discuss how we can bring your vision to life with our expert team and proven development process.</p>
+        <a href="#contact-form" class="cta-button">
+          <span>Start Your Project</span>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
