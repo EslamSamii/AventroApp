@@ -1,0 +1,27 @@
+---
+deployment:
+  tasks:
+    - export NODE="/opt/cpanel/ea-nodejs20/bin/node"
+    - export NPM="/opt/cpanel/ea-nodejs20/bin/npm"
+    # Where your Passenger/Node app will live (the same path you set in cPanel → Setup Node.js App)
+    - export APP_ROOT="$HOME/apps/my-ssr-app"
+    - export DIST_APP="dist/your-angular-app-name"
+
+    # 1) Install deps & build SSR
+    - $NPM ci
+    - $NPM run build:ssr
+
+    # 2) Prepare app root for runtime
+    - mkdir -p "$APP_ROOT"
+    - rsync -a --delete "$DIST_APP"/ "$APP_ROOT"/
+
+    # 3) Provide runtime package.json (for server deps like express) and install only prod deps
+    - cp package.json package-lock.json "$APP_ROOT"/
+    - cd "$APP_ROOT" && $NPM ci --omit=dev
+
+    # 4) Create a tiny entry file for Passenger if missing
+    - if [ ! -f "$APP_ROOT/app.js" ]; then printf "require('./server/main');\n" > "$APP_ROOT/app.js"; fi
+
+    # 5) Restart Passenger
+    - mkdir -p "$APP_ROOT/tmp"
+    - touch "$APP_ROOT/tmp/restart.txt"
